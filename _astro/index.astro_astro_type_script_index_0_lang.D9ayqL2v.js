@@ -1,0 +1,9 @@
+import{_ as T}from"./preload-helper.BlTxHScW.js";const m=24;let p=[],i=[],e=1,l="",u=null;const s=a=>document.getElementById(a);function d(a){return a.replace(/[&<>"]/g,o=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[o])}async function L(){return u||(u=(await T(()=>import("./full.DZVBVfpd.js"),[])).Converter({from:"t",to:"cn"})),u}function f(){const a=u||(n=>n),o=l.trim();i=o?p.filter(n=>a(n.name).includes(a(o))||n.nameSimp.includes(o)):p,e=1,$()}function $(){const a=s("authorList"),o=s("authorCount");o&&(o.textContent=`${i.length} 位`);const n=Math.max(1,Math.ceil(i.length/m));e>n&&(e=n);const r=i.slice((e-1)*m,e*m);if(!r.length){a.innerHTML='<div class="empty-state" style="padding:24px 0"><strong>没有匹配的作者</strong>换个名字试试。</div>';const t=s("authorPager");t&&(t.innerHTML="");return}a.className="poets",a.innerHTML=r.map(t=>{const v=t.dynasties.join(" · ")||"朝代待考",y=t.hasBio?" · 有小传":"";return`<a class="poet" href="/author/${encodeURIComponent(t.name)}/">
+        <span class="avatar">${d(t.nameSimp.slice(0,1))}</span>
+        <span class="name">${d(t.nameSimp)}</span>
+        <span class="desc">${d(v)} · ${t.count} 首${y}</span>
+      </a>`}).join("");const c=s("authorPager"),g=[],h=Math.max(1,e-2),b=Math.min(n,h+4);for(let t=h;t<=b;t++)g.push(t);c.innerHTML=`
+    <button ${e===1?"disabled":""} data-page="${e-1}">上一页</button>
+    ${g.map(t=>`<button class="${t===e?"now":""}" data-page="${t}">${t}</button>`).join("")}
+    <span>共 ${n} 页</span>
+    <button ${e===n?"disabled":""} data-page="${e+1}">下一页</button>`,c.querySelectorAll("button[data-page]").forEach(t=>{t.onclick=()=>{e=Number(t.dataset.page),$(),window.scrollTo({top:200,behavior:"smooth"})}})}async function M(){const a=s("author-data");try{p=JSON.parse(a?.textContent||"[]")}catch{p=[]}await L(),l=new URLSearchParams(location.search).get("q")||"";const n=s("authorQ");n&&(n.value=l),f();let r;n?.addEventListener("input",c=>{l=c.target.value,clearTimeout(r),r=setTimeout(f,180)})}M();
